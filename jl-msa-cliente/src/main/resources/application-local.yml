@@ -1,0 +1,37 @@
+spring:
+  application:
+    name: jl-msa-cliente
+  datasource:
+    # Configuración para base de datos H2 en memoria (ambiente local)
+    url: jdbc:h2:mem:cliente_db
+    username: sa
+    password: 
+    driver-class-name: org.h2.Driver
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  jpa:
+    # Dialecto de H2
+    database-platform: org.hibernate.dialect.H2Dialect
+    # Instrucción para que genere las tablas al principio de forma automática
+    generate-ddl: true
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      hibernate:
+        format_sql: true
+        show_sql: true
+
+server:
+  port: 8081
+
+logging:
+  level:
+    org.hibernate.SQL: debug
+    org.hibernate.type.descriptor.sql.BasicBinder: trace
+
+# Configuración de microservicio cuenta (ambiente local)
+msvc:
+  cuenta:
+    url: localhost:8082

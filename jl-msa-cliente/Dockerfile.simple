@@ -1,0 +1,16 @@
+# Dockerfile simplificado que usa JAR pre-compilado
+FROM eclipse-temurin:21-jre
+
+WORKDIR /app
+
+# Copiar JAR pre-compilado (excluir plain.jar)
+COPY ./jl-msa-cliente/build/libs/jl-msa-cliente-*-SNAPSHOT.jar app.jar
+
+# Crear directorio de logs
+RUN mkdir ./logs
+
+# Exponer puerto
+EXPOSE 8081
+
+# Ejecutar aplicación
+ENTRYPOINT ["java", "-jar", "app.jar"]

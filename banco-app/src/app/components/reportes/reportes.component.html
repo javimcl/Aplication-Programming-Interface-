@@ -1,0 +1,97 @@
+<div class="container">
+  <h1>Reportes de Movimientos</h1>
+
+  <div class="filter-section">
+    <div class="date-inputs">
+      <div class="form-group">
+        <label>Identificación del Cliente:</label>
+        <input 
+          type="text" 
+          [(ngModel)]="identificacion" 
+          class="text-input" 
+          placeholder="Ej: 1720987453"
+          required />
+      </div>
+      <div class="form-group">
+        <label>Fecha Inicio:</label>
+        <input type="date" [(ngModel)]="fechaInicio" class="date-input" />
+      </div>
+      <div class="form-group">
+        <label>Fecha Fin:</label>
+        <input type="date" [(ngModel)]="fechaFin" class="date-input" />
+      </div>
+    </div>
+    <div class="actions">
+      <button (click)="buscar()" class="btn btn-search" [disabled]="cargando">
+        {{ cargando ? 'Buscando...' : 'Buscar' }}
+      </button>
+      <button (click)="descargarPDF()" class="btn btn-pdf" [disabled]="movimientos.length === 0">
+        📄 Descargar PDF
+      </button>
+    </div>
+  </div>
+
+  <div *ngIf="mensaje" [class]="'mensaje mensaje-' + tipoMensaje">
+    {{ mensaje }}
+  </div>
+
+  <div class="report-section" *ngIf="movimientos.length > 0">
+    <div class="summary-cards">
+      <div class="card card-creditos">
+        <h3>Total Créditos</h3>
+        <p class="amount">{{ calcularTotales().totalCreditos | number:'1.2-2' }}</p>
+      </div>
+      <div class="card card-debitos">
+        <h3>Total Débitos</h3>
+        <p class="amount">{{ calcularTotales().totalDebitos | number:'1.2-2' }}</p>
+      </div>
+      <div class="card card-saldo">
+        <h3>Saldo Neto</h3>
+        <p class="amount">{{ calcularTotales().saldoFinal | number:'1.2-2' }}</p>
+      </div>
+    </div>
+
+    <div class="table-section">
+      <h2>Detalle de Movimientos</h2>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Cliente</th>
+              <th>N° Cuenta</th>
+              <th>Tipo</th>
+              <th>Saldo Inicial</th>
+              <th>Estado</th>
+              <th>Movimiento</th>
+              <th>Saldo Disponible</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let movimiento of movimientos">
+              <td>{{ movimiento.fecha }}</td>
+              <td>{{ movimiento.cliente }}</td>
+              <td>{{ movimiento.numeroCuenta }}</td>
+              <td>{{ movimiento.tipo }}</td>
+              <td>{{ movimiento.saldoInicial | number:'1.2-2' }}</td>
+              <td>
+                <span [class]="'badge ' + (movimiento.estado ? 'badge-activo' : 'badge-inactivo')">
+                  {{ movimiento.estado ? 'Activo' : 'Inactivo' }}
+                </span>
+              </td>
+              <td [class]="movimiento.movimiento >= 0 ? 'text-credito' : 'text-debito'">
+                {{ movimiento.movimiento | number:'1.2-2' }}
+              </td>
+              <td class="text-bold">{{ movimiento.saldoDisponible | number:'1.2-2' }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="!cargando && movimientos.length === 0" class="no-data">
+    <p>No hay movimientos para el rango de fechas seleccionado</p>
+    <p class="hint">Seleccione un rango de fechas y presione "Buscar"</p>
+  </div>
+</div>

@@ -1,0 +1,29 @@
+# Compiled class file
+*.class
+
+# Log file
+*.log
+
+# IDEs
+.idea
+.vscode
+*.iml
+
+# Gradle
+.gradle
+**/build/
+!gradle-wrapper.jar
+
+# Maven
+target/
+
+# Node.js / Angular
+**/node_modules/
+**/dist/
+.angular/
+
+# OS
+.DS_Store
+
+# Environment variables
+.env

@@ -1,0 +1,85 @@
+<div class="container">
+  <h1>Movimientos</h1>
+
+  <div class="search-section">
+    <input 
+      type="text" 
+      [(ngModel)]="busqueda" 
+      placeholder="Buscar por número de cuenta"
+      class="search-input"
+    />
+    <button (click)="buscar()" class="btn btn-search">Buscar</button>
+    <button (click)="nuevo()" class="btn btn-new">Nuevo</button>
+  </div>
+
+  <div *ngIf="mensaje" [class]="'mensaje mensaje-' + tipoMensaje">
+    {{ mensaje }}
+  </div>
+
+  <div class="form-section">
+    <h2>Nuevo Movimiento</h2>
+    <form (ngSubmit)="guardar()">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Identificación del Cliente:</label>
+          <input type="text" [(ngModel)]="movimientoActual.identificacion" name="identificacion" required placeholder="Ej: 1720987453" />
+        </div>
+        <div class="form-group">
+          <label>Número de Cuenta:</label>
+          <input type="text" [(ngModel)]="movimientoActual.numeroCuenta" name="numeroCuenta" required placeholder="Ej: 2006789453" />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Tipo de Movimiento:</label>
+          <select [(ngModel)]="movimientoActual.tipoMovimiento" name="tipoMovimiento" required>
+            <option value="">Seleccione</option>
+            <option value="Credito">Crédito</option>
+            <option value="Debito">Débito</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Valor:</label>
+          <input type="number" [(ngModel)]="movimientoActual.valor" name="valor" step="0.01" required min="0.01" placeholder="Ej: 100.00" />
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Guardar</button>
+        <button type="button" (click)="nuevo()" class="btn btn-secondary">Cancelar</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="table-section">
+    <h2>Lista de Movimientos</h2>
+    <table *ngIf="movimientos.length > 0">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Fecha</th>
+          <th>Número Cuenta</th>
+          <th>Tipo</th>
+          <th>Valor</th>
+          <th>Saldo</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let movimiento of movimientos">
+          <td>{{ movimiento.idMovimiento }}</td>
+          <td>{{ movimiento.fecha }}</td>
+          <td>{{ movimiento.numeroCuenta }}</td>
+          <td>{{ movimiento.tipoMovimiento }}</td>
+          <td>{{ movimiento.valor | number:'1.2-2' }}</td>
+          <td>{{ movimiento.saldo | number:'1.2-2' }}</td>
+          <td class="actions">
+            <button (click)="eliminar(movimiento.idMovimiento)" class="btn-icon btn-delete">🗑️</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <p *ngIf="movimientos.length === 0" class="no-data">No hay movimientos para mostrar</p>
+  </div>
+</div>

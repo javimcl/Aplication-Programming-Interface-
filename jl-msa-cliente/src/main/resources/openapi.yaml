@@ -1,0 +1,370 @@
+openapi: 3.0.3
+info:
+  title: MSA Cliente API
+  description: |
+    Microservicio para la gestión de clientes.
+    
+    **Funcionalidades:**
+    - Gestión de clientes (CRUD)
+    - Consulta de clientes por identificación
+    - Listado de todos los clientes
+  version: 1.0.0
+  contact:
+    name: Equipo de Desarrollo
+    email: desarrollo@pichincha.com
+
+servers:
+  - url: http://localhost:8081
+    description: Servidor de desarrollo local
+  - url: https://apis.pichincha.com
+    description: Ambiente de producción
+
+tags:
+  - name: clientes
+    description: Operaciones sobre clientes
+    x-api-name: ClientesApi
+
+paths:
+  /api/clientes:
+    post:
+      tags:
+        - clientes
+      summary: Crear un nuevo cliente
+      description: Crea un nuevo cliente en el sistema
+      operationId: crearCliente
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ClienteEntradaDto'
+      responses:
+        '201':
+          description: Cliente creado exitosamente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClienteSalidaDto'
+        '400':
+          description: Datos de entrada inválidos
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseResponseError'
+        '500':
+          description: Error interno del servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseResponseError'
+    
+    put:
+      tags:
+        - clientes
+      summary: Actualizar un cliente
+      description: Actualiza los datos de un cliente existente
+      operationId: actualizarCliente
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ClienteEntradaDto'
+      responses:
+        '200':
+          description: Cliente actualizado exitosamente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClienteSalidaDto'
+        '400':
+          description: Datos de entrada inválidos
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseResponseError'
+        '404':
+          description: Cliente no encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseResponseError'
+        '500':
+          description: Error interno del servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseResponseError'
+    
+    get:
+      tags:
+        - clientes
+      summary: Obtener todos los clientes
+      description: Retorna la lista completa de clientes
+      operationId: obtenerTodosClientes
+      responses:
+        '200':
+          description: Lista de clientes obtenida exitosamente
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ClienteSalidaDto'
+        '500':
+          description: Error interno del servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseResponseError'
+
+  /api/clientes/id/{clienteId}:
+    get:
+      tags:
+        - clientes
+      summary: Obtener cliente por ID
+      description: Retorna un cliente específico por su ID interno
+      operationId: obtenerClientePorId
+      parameters:
+        - name: clienteId
+          in: path
+          required: true
+          description: ID interno del cliente
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: Cliente encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClienteSalidaDto'
+        '404':
+          description: Cliente no encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseResponseError'
+        '500':
+          description: Error interno del servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseResponseError'
+
+  /api/clientes/{identificacion}:
+    get:
+      tags:
+        - clientes
+      summary: Obtener cliente por identificación
+      description: Retorna un cliente específico por su identificación
+      operationId: obtenerClientePorIdentificacion
+      parameters:
+        - name: identificacion
+          in: path
+          required: true
+          description: Identificación del cliente
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Cliente encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClienteSalidaDto'
+        '404':
+          description: Cliente no encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseResponseError'
+        '500':
+          description: Error interno del servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseResponseError'
+    
+    delete:
+      tags:
+        - clientes
+      summary: Eliminar un cliente
+      description: Elimina un cliente por su identificación
+      operationId: eliminarCliente
+      parameters:
+        - name: identificacion
+          in: path
+          required: true
+          description: Identificación del cliente
+          schema:
+            type: string
+      responses:
+        '204':
+          description: Cliente eliminado exitosamente
+        '404':
+          description: Cliente no encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseResponseError'
+        '500':
+          description: Error interno del servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseResponseError'
+
+components:
+  schemas:
+    ClienteEntradaDto:
+      type: object
+      required:
+        - identificacion
+        - nombre
+        - direccion
+        - telefono
+        - contrasena
+        - estado
+      properties:
+        identificacion:
+          type: string
+          description: Número de identificación del cliente
+          example: "172069351"
+        nombre:
+          type: string
+          description: Nombre completo del cliente
+          example: "Marianela Montalvo"
+        genero:
+          type: string
+          description: Género del cliente
+          example: "Femenino"
+          enum:
+            - Masculino
+            - Femenino
+            - Otro
+        edad:
+          type: integer
+          format: int32
+          description: Edad del cliente
+          example: 37
+          minimum: 18
+          maximum: 120
+        direccion:
+          type: string
+          description: Dirección del cliente
+          example: "Amazonas y NNUU"
+        telefono:
+          type: string
+          description: Teléfono del cliente
+          example: "097548965"
+        contrasena:
+          type: string
+          description: Contraseña del cliente
+          example: "5678"
+          minLength: 4
+        estado:
+          type: string
+          description: Estado del cliente (activo/inactivo)
+          example: "True"
+
+    ClienteSalidaDto:
+      type: object
+      properties:
+        clienteId:
+          type: integer
+          format: int64
+          description: ID único del cliente
+          example: 1
+        identificacion:
+          type: string
+          description: Número de identificación del cliente
+          example: "172069351"
+        nombre:
+          type: string
+          description: Nombre completo del cliente
+          example: "Marianela Montalvo"
+        genero:
+          type: string
+          description: Género del cliente
+          example: "Femenino"
+        edad:
+          type: integer
+          format: int32
+          description: Edad del cliente
+          example: 37
+        direccion:
+          type: string
+          description: Dirección del cliente
+          example: "Amazonas y NNUU"
+        telefono:
+          type: string
+          description: Teléfono del cliente
+          example: "097548965"
+        estado:
+          type: string
+          description: Estado del cliente
+          example: "True"
+
+    BaseResponseCliente:
+      type: object
+      properties:
+        code:
+          type: integer
+          format: int32
+          description: Código de respuesta HTTP
+          example: 200
+        message:
+          type: string
+          description: Mensaje descriptivo de la respuesta
+          example: "Operación exitosa"
+        data:
+          $ref: '#/components/schemas/ClienteSalidaDto'
+
+    BaseResponseClientesLista:
+      type: object
+      properties:
+        code:
+          type: integer
+          format: int32
+          description: Código de respuesta HTTP
+          example: 200
+        message:
+          type: string
+          description: Mensaje descriptivo de la respuesta
+          example: "Operación exitosa"
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/ClienteSalidaDto'
+
+    BaseResponseMessage:
+      type: object
+      properties:
+        code:
+          type: integer
+          format: int32
+          description: Código de respuesta HTTP
+          example: 200
+        message:
+          type: string
+          description: Mensaje descriptivo de la respuesta
+          example: "Registro Eliminado"
+
+    BaseResponseError:
+      type: object
+      properties:
+        code:
+          type: integer
+          format: int32
+          description: Código de error HTTP
+          example: 500
+        message:
+          type: string
+          description: Mensaje de error
+          example: "Ha ocurrido un error"
+        data:
+          type: object
+          description: Detalles adicionales del error
+          additionalProperties: true

@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: jl-msa-cuenta
+  datasource:
+    # Comunicación con la base de datos postgres que está en el contenedor docker
+    url: jdbc:postgresql://postgres13:5432/cuenta_bancaria
+    username: postgres
+    password: admin
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    # Dialecto de postgres
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    # Instrucción para que genere las tablas al principio de forma automática
+    generate-ddl: true
+    properties:
+      hibernate:
+        jdbc:
+          lob:
+            # Si no se tiene esta configuración puede generar conflictos con algunos campos
+            non_contextual_creation: true
+
+server:
+  port: 8082
+
+logging:
+  level:
+    org.hibernate.SQL: debug
+
+# Configuración de microservicio cliente
+msa:
+  cliente:
+    url: jl-msa-cliente:8081/api/clientes

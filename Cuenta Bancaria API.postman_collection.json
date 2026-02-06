@@ -1,0 +1,448 @@
+{
+  "info": {
+    "_postman_id": "d1f4ceb9-4511-4578-896b-a27410a82ec6",
+    "name": "Cuenta Bancaria Copy 2",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "5447241"
+  },
+  "item": [
+    {
+      "name": "Cliente Crear",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "default"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"nombre\":\"Javier Lucero\",\r\n    \"genero\":\"Masculino\",\r\n    \"edad\":\"20\",\r\n    \"identificacion\":\"1720987453\",\r\n    \"direccion\":\"Chillogallo\",\r\n    \"telefono\":\"022435987\",  \r\n    \"contrasena\":\"12345\", \r\n    \"estado\":\"true\"\r\n    \r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8081/api/clientes",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "api",
+            "clientes"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Cliente Obtener por identificacion",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "default"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "default"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8081/api/clientes/1720987453",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "api",
+            "clientes",
+            "1720987453"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Cliente Actualizar",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "default"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "default"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n     \"nombre\": \"Mario Lopez\",\r\n    \"identificacion\":\"1720987453\",\r\n    \"genero\":\"Masculino\",\r\n    \"edad\":\"30\",\r\n    \"direccion\":\"La mariscal\",\r\n    \"contrasena\":\"987654\",\r\n    \"estado\": \"true\",\r\n    \"telefono\": \"022653652\"\r\n\r\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8081/api/clientes",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "api",
+            "clientes"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Cliente Eliminar",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/api/clientes/1720987453",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "api",
+            "clientes",
+            "1720987453"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Cuenta Crear",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "default"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "default"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"identificacion\":\"1720987453\",\r\n    \"numeroCuenta\":\"2006789452\",\r\n    \"tipoCuenta\":\"Ahorro\",\r\n    \"saldoInicial\":125\r\n    \r\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8082/api/cuentas",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8082",
+          "path": [
+            "api",
+            "cuentas"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Cuenta Obtener por identificacion",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "default"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "default"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8082/api/cuentas/1720987453",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8082",
+          "path": [
+            "api",
+            "cuentas",
+            "1720987453"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Cuenta Actualizar",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "default"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "default"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"estado\": \"Activo\",\r\n    \"numero\": 2006789453,\r\n    \"saldoInicial\": 135.0,\r\n    \"tipoCuenta\": \"Corriente\"\r\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8082/api/cuentas/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8082",
+          "path": [
+            "api",
+            "cuentas",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Cuenta Eliminar",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "default"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "default"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8082/api/cuentas/2",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8082",
+          "path": [
+            "api",
+            "cuentas",
+            "2"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Movimiento Crear",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "default"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "default"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"identificacion\":\"1720987453\",\r\n    \"numeroCuenta\":\"2006789452\",\r\n    \"tipoMovimiento\":\"Credito\",\r\n    \"valor\":\"20\"\r\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8082/api/movimientos",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8082",
+          "path": [
+            "api",
+            "movimientos"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Movimiento obtener Identificacion y numero cuenta",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "default"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "default"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8082/api/movimientos/2006789452",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8082",
+          "path": [
+            "api",
+            "movimientos",
+            "2006789452"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Movimiento Actualizar",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "default"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "default"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"tipoMovimiento\":\"Credito\",\r\n    \"valor\":\"23\",\r\n    \"numeroCuenta\":\"2006789452\"\r\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8082/api/movimientos",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8082",
+          "path": [
+            "api",
+            "movimientos"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Movimiento Eliminar",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "default"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "default"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8082/api/movimientos/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8082",
+          "path": [
+            "api",
+            "movimientos",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Reporte",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "default"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "default"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8082/api/movimientos/reportes?identificacion=1720987453&fechaInicio=2026-01-01&fechaFin=2026-12-31",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8082",
+          "path": [
+            "api",
+            "movimientos",
+            "reportes"
+          ],
+          "query": [
+            {
+              "key": "identificacion",
+              "value": "1720987453"
+            },
+            {
+              "key": "fechaInicio",
+              "value": "2026-01-01"
+            },
+            {
+              "key": "fechaFin",
+              "value": "2026-12-31"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

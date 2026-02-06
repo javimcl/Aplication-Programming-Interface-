@@ -1,0 +1,752 @@
+openapi: 3.0.3
+info:
+  title: MSA Cuenta Bancaria API
+  description: |
+    Microservicio para la gestión de cuentas bancarias y movimientos.
+    
+    **Funcionalidades:**
+    - Gestión de cuentas bancarias (CRUD)
+    - Gestión de movimientos (CRUD)
+    - Generación de reportes de movimientos
+  version: 1.0.0
+  contact:
+    name: Equipo de Desarrollo
+    email: desarrollo@pichincha.com
+
+servers:
+  - url: http://localhost:8082
+    description: Servidor de desarrollo local
+  - url: https://desarrollo-apis.pichincha.com
+    description: Ambiente de desarrollo
+  - url: https://test-apis.pichincha.com
+    description: Ambiente de pruebas
+  - url: https://apis.pichincha.com
+    description: Ambiente de producción
+
+tags:
+  - name: cuentas
+    description: Operaciones sobre cuentas bancarias
+    x-api-name: CuentasApi
+  - name: movimientos
+    description: Operaciones sobre movimientos bancarios
+    x-api-name: MovimientosApi
+
+paths:
+  /api/cuentas:
+    post:
+      tags:
+        - cuentas
+      summary: Crear una nueva cuenta bancaria
+      description: Crea una nueva cuenta bancaria asociada a un cliente
+      operationId: crearCuenta
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CuentaEntradaDto'
+      responses:
+        '201':
+          description: Cuenta creada exitosamente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CuentaSalidaDto'
+        '400':
+          description: Datos de entrada inválidos
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseResponseError'
+        '500':
+          description: Error interno del servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseResponseError'
+    
+  /api/cuentas/{idCuenta}:
+    put:
+      tags:
+        - cuentas
+      summary: Actualizar una cuenta bancaria
+      description: Actualiza los datos de una cuenta bancaria existente
+      operationId: actualizarCuenta
+      parameters:
+        - name: idCuenta
+          in: path
+          required: true
+          description: ID de la cuenta a actualizar
+          schema:
+            type: integer
+            format: int64
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CuentaActualizacionDto'
+      responses:
+        '200':
+          description: Cuenta actualizada exitosamente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CuentaSalidaDto'
+        '400':
+          description: Datos de entrada inválidos
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseResponseError'
+        '404':
+          description: Cuenta no encontrada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseResponseError'
+        '500':
+          description: Error interno del servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseResponseError'
+
+  /api/cuentas/{identificacion}:
+    get:
+      tags:
+        - cuentas
+      summary: Obtener cuentas por identificación de cliente
+      description: Retorna todas las cuentas asociadas a un cliente por su identificación
+      operationId: obtenerCuentasPorCliente
+      parameters:
+        - name: identificacion
+          in: path
+          required: true
+          description: Identificación del cliente
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Cuentas encontradas
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CuentaSalidaDto'
+        '500':
+          description: Error interno del servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseResponseError'
+
+  /api/cuentas/{id}:
+    delete:
+      tags:
+        - cuentas
+      summary: Eliminar una cuenta bancaria
+      description: Elimina una cuenta bancaria por su ID
+      operationId: eliminarCuenta
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID de la cuenta
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '204':
+          description: Cuenta eliminada exitosamente
+        '500':
+          description: Error interno del servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseResponseError'
+
+  /api/movimientos:
+    post:
+      tags:
+        - movimientos
+      summary: Crear un nuevo movimiento
+      description: Registra un nuevo movimiento (débito o crédito) en una cuenta
+      operationId: crearMovimiento
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MovimientoEntradaDto'
+      responses:
+        '201':
+          description: Movimiento creado exitosamente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MovimientoSalidaDto'
+        '400':
+          description: Datos de entrada inválidos
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseResponseError'
+        '500':
+          description: Error interno del servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseResponseError'
+    
+    put:
+      tags:
+        - movimientos
+      summary: Actualizar un movimiento
+      description: Actualiza los datos de un movimiento existente
+      operationId: actualizarMovimiento
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MovimientoEntradaDto'
+      responses:
+        '200':
+          description: Movimiento actualizado exitosamente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MovimientoSalidaDto'
+        '400':
+          description: Datos de entrada inválidos
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseResponseError'
+        '500':
+          description: Error interno del servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseResponseError'
+
+  /api/movimientos/{numeroCuenta}:
+    get:
+      tags:
+        - movimientos
+      summary: Obtener movimientos por número de cuenta
+      description: Retorna todos los movimientos de una cuenta específica
+      operationId: obtenerMovimientosPorCuenta
+      parameters:
+        - name: numeroCuenta
+          in: path
+          required: true
+          description: Número de cuenta
+          schema:
+            type: string
+            pattern: '^[0-9]+$'
+      responses:
+        '200':
+          description: Movimientos encontrados
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/MovimientoSalidaDto'
+        '500':
+          description: Error interno del servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseResponseError'
+
+  /api/movimientos/{id}:
+    delete:
+      tags:
+        - movimientos
+      summary: Eliminar un movimiento
+      description: Elimina un movimiento por su ID
+      operationId: eliminarMovimiento
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID del movimiento
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '204':
+          description: Movimiento eliminado exitosamente
+        '500':
+          description: Error interno del servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseResponseError'
+
+  /api/movimientos/reportes:
+    get:
+      tags:
+        - movimientos
+      summary: Generar reporte de movimientos por rango de fechas
+      description: Genera un reporte de movimientos por cliente y rango de fechas
+      operationId: generarReporte
+      parameters:
+        - name: identificacion
+          in: query
+          required: true
+          description: Identificación del cliente
+          schema:
+            type: string
+          example: "1720987453"
+        - name: fechaInicio
+          in: query
+          required: true
+          description: Fecha de inicio del reporte (formato YYYY-MM-DD)
+          schema:
+            type: string
+            format: date
+          example: "2024-01-01"
+        - name: fechaFin
+          in: query
+          required: true
+          description: Fecha de fin del reporte (formato YYYY-MM-DD)
+          schema:
+            type: string
+            format: date
+          example: "2024-12-31"
+      responses:
+        '200':
+          description: Reporte generado exitosamente
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ReporteDto'
+        '400':
+          description: Parámetros inválidos
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseResponseError'
+        '404':
+          description: Cliente no encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseResponseError'
+        '500':
+          description: Error interno del servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseResponseError'
+components:
+  schemas:
+    CuentaEntradaDto:
+      type: object
+      required:
+        - identificacion
+        - tipoCuenta
+        - saldoInicial
+        - numeroCuenta
+      properties:
+        identificacion:
+          type: string
+          pattern: '^[0-9]+$'
+          description: Identificación del cliente (solo números)
+          example: "1234567890"
+        tipoCuenta:
+          type: string
+          pattern: '^(Ahorro|Corriente)$'
+          description: Tipo de cuenta (Ahorro, Corriente)
+          example: "Ahorro"
+        saldoInicial:
+          type: string
+          pattern: '^[0-9]+(\.[0-9]{1,2})?$'
+          description: Saldo inicial de la cuenta (formato numérico con hasta 2 decimales)
+          example: "1000.00"
+        estado:
+          type: string
+          pattern: '^(Activo|Inactivo)$'
+          description: Estado de la cuenta (Activo, Inactivo)
+          example: "Activo"
+        numeroCuenta:
+          type: string
+          pattern: '^[0-9]+$'
+          description: Número de cuenta (solo números)
+          example: "123456"
+
+    CuentaActualizacionDto:
+      type: object
+      properties:
+        tipoCuenta:
+          type: string
+          pattern: '^(Ahorro|Corriente)$'
+          description: Tipo de cuenta (Ahorro, Corriente)
+          example: "Ahorro"
+        saldoInicial:
+          type: string
+          pattern: '^[0-9]+(\.[0-9]{1,2})?$'
+          description: Saldo inicial de la cuenta (formato numérico con hasta 2 decimales)
+          example: "1000.00"
+        estado:
+          type: string
+          pattern: '^(Activo|Inactivo)$'
+          description: Estado de la cuenta (Activo, Inactivo)
+          example: "Activo"
+
+    CuentaSalidaDto:
+      type: object
+      properties:
+        idCuenta:
+          type: integer
+          format: int64
+          description: ID de la cuenta
+          example: 1
+        identificacion:
+          type: string
+          description: Identificación del cliente
+          example: "1234567890"
+        tipoCuenta:
+          type: string
+          description: Tipo de cuenta
+          example: "Ahorro"
+        saldoInicial:
+          type: number
+          format: double
+          description: Saldo inicial
+          example: 1000.00
+        estado:
+          type: string
+          description: Estado de la cuenta
+          example: "Activo"
+        idCliente:
+          type: integer
+          format: int64
+          description: ID del cliente
+          example: 1
+        numeroCuenta:
+          type: string
+          pattern: '^[0-9]+$'
+          description: Número de cuenta (solo números)
+          example: "123456"
+
+    MovimientoEntradaDto:
+      type: object
+      required:
+        - tipoMovimiento
+        - valor
+        - numeroCuenta
+      properties:
+        tipoMovimiento:
+          type: string
+          pattern: '^(Débito|Crédito|Debito|Credito)$'
+          description: Tipo de movimiento (Débito, Crédito)
+          example: "Crédito"
+        valor:
+          type: string
+          pattern: '^[0-9]+(\.[0-9]{1,2})?$'
+          description: Valor del movimiento (formato numérico con hasta 2 decimales)
+          example: "500.00"
+        numeroCuenta:
+          type: string
+          pattern: '^[0-9]+$'
+          description: Número de cuenta (solo números)
+          example: "123456"
+
+    MovimientoSalidaDto:
+      type: object
+      properties:
+        idMovimiento:
+          type: integer
+          format: int64
+          description: ID del movimiento
+          example: 1
+        fecha:
+          type: string
+          format: date-time
+          description: Fecha del movimiento
+          example: "2024-01-15T10:30:00Z"
+        tipoMovimiento:
+          type: string
+          description: Tipo de movimiento
+          example: "Crédito"
+        valor:
+          type: number
+          format: double
+          description: Valor del movimiento
+          example: 500.00
+        saldo:
+          type: number
+          format: double
+          description: Saldo después del movimiento
+          example: 1500.00
+        numeroCuenta:
+          type: string
+          pattern: '^[0-9]+$'
+          description: Número de cuenta (solo números)
+          example: "123456"
+
+    ReporteDto:
+      type: object
+      properties:
+        fecha:
+          type: string
+          format: date
+          description: Fecha del movimiento
+          example: "10/2/2022"
+        cliente:
+          type: string
+          description: Nombre del cliente
+          example: "Marianela Montalvo"
+        numeroCuenta:
+          type: string
+          pattern: '^[0-9]+$'
+          description: Número de cuenta (solo números)
+          example: "225487"
+        tipo:
+          type: string
+          description: Tipo de cuenta
+          example: "Corriente"
+        saldoInicial:
+          type: number
+          format: double
+          description: Saldo inicial de la cuenta
+          example: 100
+        estado:
+          type: boolean
+          description: Estado de la cuenta
+          example: true
+        movimiento:
+          type: number
+          format: double
+          description: Valor del movimiento (positivo para crédito, negativo para débito)
+          example: 600
+        saldoDisponible:
+          type: number
+          format: double
+          description: Saldo disponible después del movimiento
+          example: 700
+
+    EstadoCuentaDto:
+      type: object
+      properties:
+        cliente:
+          type: string
+          description: Nombre del cliente
+          example: "Marianela Montalvo"
+        identificacion:
+          type: string
+          description: Identificación del cliente
+          example: "1720987453"
+        fechaInicio:
+          type: string
+          format: date
+          description: Fecha de inicio del reporte
+          example: "2024-01-01"
+        fechaFin:
+          type: string
+          format: date
+          description: Fecha de fin del reporte
+          example: "2024-12-31"
+        cuentas:
+          type: array
+          items:
+            $ref: '#/components/schemas/CuentaResumenDto'
+        resumen:
+          $ref: '#/components/schemas/ResumenTotalDto'
+        pdfBase64:
+          type: string
+          description: PDF del estado de cuenta en formato base64 (solo cuando formato=pdf)
+          example: "JVBERi0xLjQKJeLjz9MKMyAwIG9iago8PC9UeXBlL..."
+
+    CuentaResumenDto:
+      type: object
+      properties:
+        numeroCuenta:
+          type: string
+          pattern: '^[0-9]+$'
+          description: Número de cuenta (solo números)
+          example: "225487"
+        tipo:
+          type: string
+          description: Tipo de cuenta
+          example: "Corriente"
+        saldoInicial:
+          type: number
+          format: double
+          description: Saldo inicial
+          example: 100
+        saldoFinal:
+          type: number
+          format: double
+          description: Saldo final
+          example: 700
+        totalDebitos:
+          type: number
+          format: double
+          description: Total de débitos (negativo)
+          example: -540
+        totalCreditos:
+          type: number
+          format: double
+          description: Total de créditos (positivo)
+          example: 1140
+        movimientos:
+          type: array
+          items:
+            $ref: '#/components/schemas/ReporteDto'
+
+    ResumenTotalDto:
+      type: object
+      properties:
+        totalDebitos:
+          type: number
+          format: double
+          description: Total de débitos de todas las cuentas
+          example: -540
+        totalCreditos:
+          type: number
+          format: double
+          description: Total de créditos de todas las cuentas
+          example: 1140
+        saldoTotal:
+          type: number
+          format: double
+          description: Saldo total de todas las cuentas
+          example: 700
+
+    BaseResponseCuentaSalida:
+      type: object
+      properties:
+        code:
+          type: integer
+          format: int32
+          default: 200
+          example: 200
+        message:
+          type: string
+          example: "Operación exitosa"
+        errors:
+          type: array
+          items:
+            type: string
+        data:
+          $ref: '#/components/schemas/CuentaSalidaDto'
+
+    BaseResponseCuentasLista:
+      type: object
+      properties:
+        code:
+          type: integer
+          format: int32
+          default: 200
+          example: 200
+        message:
+          type: string
+          example: "Operación exitosa"
+        errors:
+          type: array
+          items:
+            type: string
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/CuentaSalidaDto'
+
+    BaseResponseMovimiento:
+      type: object
+      properties:
+        code:
+          type: integer
+          format: int32
+          default: 200
+          example: 200
+        message:
+          type: string
+          example: "Operación exitosa"
+        errors:
+          type: array
+          items:
+            type: string
+        data:
+          $ref: '#/components/schemas/MovimientoSalidaDto'
+
+    BaseResponseMovimientosLista:
+      type: object
+      properties:
+        code:
+          type: integer
+          format: int32
+          default: 200
+          example: 200
+        message:
+          type: string
+          example: "Operación exitosa"
+        errors:
+          type: array
+          items:
+            type: string
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/MovimientoSalidaDto'
+
+    BaseResponseReporteLista:
+      type: object
+      properties:
+        code:
+          type: integer
+          format: int32
+          default: 200
+          example: 200
+        message:
+          type: string
+          example: "Operación exitosa"
+        errors:
+          type: array
+          items:
+            type: string
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/ReporteDto'
+
+    BaseResponseMessage:
+      type: object
+      properties:
+        code:
+          type: integer
+          format: int32
+          default: 200
+          example: 200
+        message:
+          type: string
+          example: "Registro Eliminado"
+        errors:
+          type: array
+          items:
+            type: string
+
+    BaseResponseError:
+      type: object
+      properties:
+        code:
+          type: integer
+          format: int32
+          description: Código de error HTTP
+          example: 500
+        message:
+          type: string
+          description: Mensaje de error
+          example: "Ha ocurrido un error"
+        data:
+          type: object
+          description: Detalles adicionales del error
+          additionalProperties: true

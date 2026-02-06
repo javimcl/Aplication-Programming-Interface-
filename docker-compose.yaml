@@ -1,0 +1,75 @@
+version: "3.9"
+services:
+
+  postgres14:
+    container_name: postgres14
+    image: postgres:14-alpine
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_PASSWORD: admin
+      POSTGRES_DB: cuenta_bancaria
+    volumes:
+      - data-postgres-cb:/var/lib/postgresql/data
+    restart: always
+    networks:
+      - cuenta-net
+
+  jl-msa-cliente:
+    container_name: jl-msa-cliente
+    build:
+      context: ./
+      dockerfile: ./jl-msa-cliente/Dockerfile.simple
+    ports:
+      - "8081:8081"
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres14:5432/cuenta_bancaria
+      - SPRING_DATASOURCE_USERNAME=postgres
+      - SPRING_DATASOURCE_PASSWORD=admin
+    networks:
+      - cuenta-net
+    depends_on:
+      - postgres14
+    restart: always
+
+  jl-msa-cuenta:
+    container_name: jl-msa-cuenta
+    build:
+      context: ./
+      dockerfile: ./jl-msa-cuenta/Dockerfile.simple
+    ports:
+      - "8082:8082"
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres14:5432/cuenta_bancaria
+      - SPRING_DATASOURCE_USERNAME=postgres
+      - SPRING_DATASOURCE_PASSWORD=admin
+      - MSVC_CLIENTE_URL=jl-msa-cliente:8081/api/clientes
+    networks:
+      - cuenta-net
+    depends_on:
+      - postgres14
+      - jl-msa-cliente
+    restart: always
+
+  banco-app:
+    container_name: banco-app
+    build:
+      context: ./banco-app
+      dockerfile: Dockerfile
+    ports:
+      - "80:80"
+    networks:
+      - cuenta-net
+    depends_on:
+      - jl-msa-cliente
+      - jl-msa-cuenta
+    restart: always
+
+# definir antes de usar arriba
+volumes:
+  data-postgres-cb:
+    name: data-postgres-cb
+
+networks:
+  cuenta-net:
+    name: cuenta-net

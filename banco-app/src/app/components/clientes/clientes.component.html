@@ -1,0 +1,115 @@
+<div class="container">
+  <h1>Clientes</h1>
+
+  <div class="search-section">
+    <input 
+      type="text" 
+      [(ngModel)]="busqueda" 
+      placeholder="Buscar por identificación"
+      class="search-input"
+    />
+    <button (click)="buscar()" class="btn btn-search">Buscar</button>
+    <button (click)="nuevo()" class="btn btn-new">Nuevo</button>
+  </div>
+
+  <div *ngIf="mensaje" [class]="'mensaje mensaje-' + tipoMensaje">
+    {{ mensaje }}
+  </div>
+
+  <div class="form-section">
+    <h2>{{ modoEdicion ? 'Editar Cliente' : 'Nuevo Cliente' }}</h2>
+    <form (ngSubmit)="guardar()">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nombre:</label>
+          <input type="text" [(ngModel)]="clienteActual.nombre" name="nombre" required minlength="3" maxlength="100" placeholder="Ej: Juan Pérez" />
+        </div>
+        <div class="form-group">
+          <label>Identificación:</label>
+          <input type="text" [(ngModel)]="clienteActual.identificacion" name="identificacion" required minlength="10" maxlength="13" pattern="[0-9]+" placeholder="Ej: 1720987453" />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Género:</label>
+          <select [(ngModel)]="clienteActual.genero" name="genero" required>
+            <option value="">Seleccione</option>
+            <option value="Masculino">Masculino</option>
+            <option value="Femenino">Femenino</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Edad:</label>
+          <input type="number" [(ngModel)]="clienteActual.edad" name="edad" required min="18" placeholder="Ej: 30" />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Dirección:</label>
+          <input type="text" [(ngModel)]="clienteActual.direccion" name="direccion" required minlength="5" maxlength="200" placeholder="Ej: Av. Principal 123, Quito" />
+        </div>
+        <div class="form-group">
+          <label>Teléfono:</label>
+          <input type="text" [(ngModel)]="clienteActual.telefono" name="telefono" required minlength="7" maxlength="15" pattern="[0-9]+" placeholder="Ej: 0987654321" />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Contraseña{{ modoEdicion ? ' (dejar vacío para no cambiar)' : '' }}:</label>
+          <input type="password" [(ngModel)]="clienteActual.contrasena" name="contrasena" [required]="!modoEdicion" minlength="4" placeholder="{{ modoEdicion ? 'Dejar vacío para mantener actual' : 'Mínimo 4 caracteres' }}" />
+        </div>
+        <div class="form-group">
+          <label>Estado:</label>
+          <select [(ngModel)]="clienteActual.estado" name="estado" required>
+            <option value="true">Activo</option>
+            <option value="false">Inactivo</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Guardar</button>
+        <button type="button" (click)="nuevo()" class="btn btn-secondary">Cancelar</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="table-section">
+    <h2>Lista de Clientes</h2>
+    <table *ngIf="clientes.length > 0">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nombre</th>
+          <th>Identificación</th>
+          <th>Género</th>
+          <th>Edad</th>
+          <th>Dirección</th>
+          <th>Teléfono</th>
+          <th>Estado</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let cliente of clientes">
+          <td>{{ cliente.clienteId }}</td>
+          <td>{{ cliente.nombre }}</td>
+          <td>{{ cliente.identificacion }}</td>
+          <td>{{ cliente.genero }}</td>
+          <td>{{ cliente.edad }}</td>
+          <td>{{ cliente.direccion }}</td>
+          <td>{{ cliente.telefono }}</td>
+          <td>{{ cliente.estado ? 'Activo' : 'Inactivo' }}</td>
+          <td class="actions">
+            <button (click)="editar(cliente)" class="btn-icon btn-edit">✏️</button>
+            <button (click)="eliminar(cliente)" class="btn-icon btn-delete">🗑️</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <p *ngIf="clientes.length === 0" class="no-data">No hay clientes para mostrar</p>
+  </div>
+</div>
